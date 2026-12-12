@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { type CounterDesign, type Job, saveDesign } from '../api';
 import { money } from '../money';
 
-// The order of clicks must not make two equal designs look different.
+// Sort first, so click order does not matter.
 function fingerprint(d: CounterDesign) {
   const sorted = [...d.corners].sort((a, b) => a.index - b.index).map((c) => `${c.index}${c.style}`);
   const entries = Object.entries({
@@ -17,7 +17,7 @@ function fingerprint(d: CounterDesign) {
 interface Props {
   job: Job;
   design: CounterDesign;
-  // The live price, or undefined while the design is invalid or still being priced.
+  // Undefined while the design is invalid or loading.
   total: number | undefined;
 }
 

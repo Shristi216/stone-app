@@ -15,7 +15,7 @@ public class PriceCalculatorTests
     [Fact]
     public void L_shape_counts_the_inside_corner_once()
     {
-        // 96 x 25.5 plus (72 - 25.5) x 25.5 = 3633.75 sq in = 25.23 sq ft, billed as 26.
+        // 96 x 25.5 + 46.5 x 25.5 = 25.23 sq ft, billed as 26.
         Quote quote = PriceCalculator.Calculate(LShape);
 
         Assert.Equal(25.23m, quote.AreaSqFt);
@@ -25,7 +25,7 @@ public class PriceCalculatorTests
     [Fact]
     public void U_shape_counts_both_inside_corners_once()
     {
-        // 120 x 25 plus two legs of 71 x 25 = 6550 sq in.
+        // Back 120 x 25, plus two legs of 71 x 25.
         CounterDesign u = new()
         {
             Shape = CounterShape.U, LengthA = 120, DepthA = 25,
@@ -38,14 +38,14 @@ public class PriceCalculatorTests
     [Fact]
     public void Small_counter_pays_the_minimum()
     {
-        // 17 sq ft, but the smallest job is 25 sq ft.
+        // Only 17 sq ft, so the 25 sq ft minimum applies.
         Assert.Equal(25 * 65m, PriceCalculator.Calculate(Rectangle).Total);
     }
 
     [Fact]
     public void Edge_is_charged_only_on_finished_sides()
     {
-        // Side 2 is the 96 in front, so 8 linear feet of bullnose.
+        // Side 2 is the 96 in front = 8 linear feet.
         Quote quote = PriceCalculator.Calculate(Rectangle with { EdgeProfile = "Bullnose", FinishedEdges = [2] });
 
         Assert.Equal(25 * 65m + 8 * 12m, quote.Total);
@@ -54,7 +54,7 @@ public class PriceCalculatorTests
     [Fact]
     public void Backsplash_adds_stone_area()
     {
-        // L is 25.23 sq ft. A 96 in backsplash adds 2.67, so 28 sq ft are billed.
+        // 25.23 sq ft + 2.67 backsplash, billed as 28.
         Quote quote = PriceCalculator.Calculate(LShape with { BacksplashEdges = [0] });
 
         Assert.Equal(28 * 75m, quote.Total);
@@ -75,7 +75,7 @@ public class PriceCalculatorTests
     [Fact]
     public void Inside_corner_cannot_be_rounded()
     {
-        // Corner 3 is the inside corner of an L.
+        // Corner 3 is the inside corner.
         CounterDesign design = LShape with { Corners = [new(3, CornerStyle.Rounded)] };
 
         Assert.Contains("Only outside corners can be rounded or clipped.", PriceCalculator.Validate(design));

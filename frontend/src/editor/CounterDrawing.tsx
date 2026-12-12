@@ -4,7 +4,7 @@ import { cornerStyle, isOutsideCorner, nextCorner, nextSide, SIDE_NAMES, sideKin
 
 interface Label { field: Dimension; name: string; x: number; y: number }
 
-// Where each size box sits, using the corners of the drawn shape.
+// Position of each size box.
 function labels(shape: CounterDesign['shape'], p: Point[], gap: number): Label[] {
   const width = p[1].x;
   const top: Label = { field: 'lengthA', name: 'A', x: width / 2, y: -gap };
@@ -34,7 +34,7 @@ function labels(shape: CounterDesign['shape'], p: Point[], gap: number): Label[]
 }
 
 function SizeInput({ name, value, onChange }: { name: string; value: number; onChange: (value: number) => void }) {
-  // Keep the typed text so the box can be empty while the user is typing.
+  // Keeps the box usable while it is empty.
   const [text, setText] = useState(String(value));
 
   return (
@@ -55,7 +55,7 @@ function SizeInput({ name, value, onChange }: { name: string; value: number; onC
   );
 }
 
-// Lets a part of the drawing work like a button, with the mouse or the keyboard.
+// Makes an SVG part work with mouse and keyboard.
 function clickable(label: string, onClick: () => void) {
   return {
     role: 'button',
@@ -83,7 +83,7 @@ export function CounterDrawing({ design, outline, onResize, onChange }: Props) {
   const pad = Math.max(width, height) * 0.28;
   const box = { x: -pad, y: -pad, w: width + pad * 2, h: height + pad * 2 };
 
-  // Each corner is cut back a little along both of its sides when it is rounded or clipped.
+  // Trim rounded and clipped corners.
   const radius = Math.max(width, height) * 0.045;
   const corners = outline.map((here, i) => {
     const style = cornerStyle(design, i);
@@ -120,7 +120,7 @@ export function CounterDrawing({ design, outline, onResize, onChange }: Props) {
         {corners.map((c, i) => {
           if (!isOutsideCorner(outline, i)) return null;
           const name = `${c.style ?? 'Square'} corner`;
-          // The dot sits just outside the corner, so the corner's shape stays visible.
+          // Keep the dot outside, so the corner shape is visible.
           const before = outline[(i + outline.length - 1) % outline.length];
           const after = outline[(i + 1) % outline.length];
           const awayX = Math.sign(2 * c.here.x - before.x - after.x);

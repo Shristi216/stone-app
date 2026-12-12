@@ -26,7 +26,7 @@ public record CounterDesign
     public string Material { get; init; } = "Granite";
     public string EdgeProfile { get; init; } = "Eased";
 
-    // Side numbers, counted clockwise. Side 0 is the back of run A.
+    // Sides are numbered clockwise, starting at the top.
     public List<int> FinishedEdges { get; init; } = [];
     public List<int> BacksplashEdges { get; init; } = [];
     public List<Corner> Corners { get; init; } = [];

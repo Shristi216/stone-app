@@ -12,6 +12,8 @@ public static class PriceCalculator
     {
         List<string> errors = [];
 
+        if (!Enum.IsDefined(d.Shape)) return ["Unknown shape."];
+
         List<decimal> sizes = [d.LengthA, d.DepthA];
         if (d.Shape != CounterShape.Rectangle) sizes.AddRange([d.LengthB, d.DepthB]);
         if (d.Shape == CounterShape.U) sizes.AddRange([d.LengthC, d.DepthC]);
@@ -29,7 +31,7 @@ public static class PriceCalculator
         int[] counts = [d.UndermountSinks, d.DropInSinks, d.Cooktops, d.FaucetHoles];
         if (counts.Any(c => c < 0 || c > 10)) errors.Add("Cutout counts must be between 0 and 10.");
 
-        // Side and corner checks need a valid outline.
+        // Check sides and corners only if the sizes are fine.
         if (errors.Count > 0) return errors;
 
         List<Point> p = CounterOutline.For(d);
@@ -64,7 +66,7 @@ public static class PriceCalculator
         decimal counterSqFt = CounterOutline.AreaSqIn(outline) / 144;
         decimal splashSqFt = Inches(d.BacksplashEdges) * RateSheet.BacksplashHeightIn / 144;
 
-        // Shops bill whole square feet and have a smallest job size.
+        // Round up to whole sq ft, and apply the minimum.
         decimal usedSqFt = Math.Ceiling(counterSqFt + splashSqFt);
         decimal billedSqFt = Math.Max(usedSqFt, RateSheet.MinimumSqFt);
         string label = $"{d.Material}, installed" + (billedSqFt > usedSqFt ? " (minimum charge)" : "");

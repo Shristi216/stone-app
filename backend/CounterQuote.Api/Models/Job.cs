@@ -13,9 +13,9 @@ public class Job
 
     public DateTime CreatedDate { get; set; }
 
-    // The drawing and its options, saved as one piece of JSON.
+    // The saved drawing and options.
     public string? DesignJson { get; set; }
 
-    // The price when the design was saved, so later rate changes don't alter it.
+    // Price at save time. Later rate changes do not affect it.
     public decimal? QuotedTotal { get; set; }
 }

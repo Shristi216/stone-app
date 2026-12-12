@@ -28,7 +28,7 @@ export function CounterEditor({ job }: { job: Job }) {
   const [design, setDesign] = useState(() => startingDesign(job));
   const { data, error } = useQuery({ queryKey: ['quote', design], queryFn: () => getQuote(design), retry: false });
 
-  // The last valid result stays on screen while a new size is typed or is wrong.
+  // Keep the last good drawing if the new input is invalid.
   const [shown, setShown] = useState<{ design: CounterDesign; quote: Quote }>();
   useEffect(() => {
     if (data) setShown({ design, quote: data });
@@ -44,7 +44,7 @@ export function CounterEditor({ job }: { job: Job }) {
             key={shape}
             type="button"
             aria-pressed={design.shape === shape}
-            // A new shape has new sides, so side and corner choices start again.
+            // New shape, so reset sides and corners.
             onClick={() => shape !== design.shape && setDesign({ ...design, ...DEFAULTS[shape], backsplashEdges: [], corners: [] })}
           >
             {shape === 'Rectangle' ? shape : `${shape} shape`}

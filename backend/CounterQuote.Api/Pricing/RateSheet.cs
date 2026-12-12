@@ -1,15 +1,15 @@
 namespace CounterQuote.Api.Pricing;
 
-// Sample shop rates in US dollars. A real shop would change these to its own.
+// Sample rates in US dollars. Change them for your shop.
 public static class RateSheet
 {
-    // Installed price per square foot.
+    // Per square foot, installed.
     public static readonly Dictionary<string, decimal> Materials = new()
     {
         ["Granite"] = 65, ["Quartz"] = 75, ["Marble"] = 100
     };
 
-    // Price per linear foot of finished edge.
+    // Per linear foot of finished edge.
     public static readonly Dictionary<string, decimal> Edges = new()
     {
         ["Eased"] = 0, ["Bevel"] = 8, ["Bullnose"] = 12, ["Ogee"] = 20

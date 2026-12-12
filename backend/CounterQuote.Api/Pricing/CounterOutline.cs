@@ -2,7 +2,7 @@ namespace CounterQuote.Api.Pricing;
 
 public record Point(decimal X, decimal Y);
 
-// The counter seen from above, as points going clockwise from the top left.
+// Corner points of the counter, clockwise from the top left.
 public static class CounterOutline
 {
     public static List<Point> For(CounterDesign d) => d.Shape switch
@@ -24,7 +24,7 @@ public static class CounterOutline
         _ => throw new ArgumentException("Unknown shape.")
     };
 
-    // Shoelace formula. It works for any shape, so an inside corner is never counted twice.
+    // Shoelace formula. Counts an inside corner only once.
     public static decimal AreaSqIn(List<Point> p)
     {
         decimal sum = 0;
@@ -36,7 +36,7 @@ public static class CounterOutline
         return Math.Abs(sum) / 2;
     }
 
-    // Sides are always straight across or straight down, so no square root is needed.
+    // Sides are only horizontal or vertical.
     public static decimal EdgeLength(List<Point> p, int i)
     {
         Point a = p[i], b = p[(i + 1) % p.Count];

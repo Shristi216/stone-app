@@ -2,8 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { type FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createJob } from '../api';
-
-const MATERIALS = ['Granite', 'Quartz', 'Marble'];
+import { MATERIALS } from '../editor/shapes';
 
 export function NewJobPage() {
   const navigate = useNavigate();

@@ -13,7 +13,7 @@ export function sideKind(design: CounterDesign, i: number): SideKind {
   return design.backsplashEdges.includes(i) ? 'backsplash' : 'wall';
 }
 
-// Each click moves a side on: wall, then finished edge, then backsplash.
+// Click order: wall, finished edge, backsplash.
 export function nextSide(design: CounterDesign, i: number): CounterDesign {
   const kind = sideKind(design, i);
   const finished = design.finishedEdges.filter((side) => side !== i);
@@ -32,7 +32,7 @@ export function nextCorner(design: CounterDesign, i: number): CounterDesign {
   return { ...design, corners: next ? [...others, { index: i, style: next }] : others };
 }
 
-// Only corners that stick out can be shaped.
+// Only outside corners can be shaped.
 export function isOutsideCorner(p: Point[], i: number) {
   const before = p[(i + p.length - 1) % p.length];
   const here = p[i];
@@ -40,7 +40,7 @@ export function isOutsideCorner(p: Point[], i: number) {
   return (here.x - before.x) * (after.y - here.y) - (here.y - before.y) * (after.x - here.x) > 0;
 }
 
-// The point a short distance from one corner towards another.
+// A point some distance from one corner towards another.
 export function towards(from: Point, to: Point, distance: number): Point {
   const length = Math.hypot(to.x - from.x, to.y - from.y);
   return { x: from.x + ((to.x - from.x) / length) * distance, y: from.y + ((to.y - from.y) / length) * distance };

@@ -52,7 +52,7 @@ public class JobsController(AppDbContext db) : ControllerBase
         return job;
     }
 
-    // The server works out the price itself, so a saved total can always be trusted.
+    // The server calculates the price, not the browser.
     [HttpPut("{id:int}/design")]
     public async Task<ActionResult<Job>> SaveDesign(int id, CounterDesign design)
     {
