@@ -53,3 +53,5 @@ th { font-weight: 600; background: #eef1f4; }
 .amount { text-align: right; }
 .outdated { opacity: 0.5; }
 .warning { background: #fff6dc; border: 1px solid #efd58a; border-radius: 4px; padding: 8px; }
+.save { display: grid; gap: 6px; margin-top: 10px; }
+.save p { margin: 0; }

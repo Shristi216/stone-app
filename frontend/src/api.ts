@@ -3,6 +3,8 @@ export interface Job {
   customerName: string;
   material: string;
   createdDate: string;
+  designJson: string | null;
+  quotedTotal: number | null;
 }
 
 export type NewJob = Pick<Job, 'customerName' | 'material'>;
@@ -46,3 +48,5 @@ export interface QuoteLine { label: string; quantity: number; unit: string; rate
 export interface Quote { lines: QuoteLine[]; total: number; areaSqFt: number; outline: Point[]; warnings: string[] }
 
 export const getQuote = (design: CounterDesign) => request<Quote>('/api/quote', 'POST', design);
+
+export const saveDesign = (id: number, design: CounterDesign) => request<Job>(`/api/jobs/${id}/design`, 'PUT', design);

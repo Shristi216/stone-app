@@ -1,17 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { type CounterDesign, getQuote, type Quote, type Shape } from '../api';
+import { type CounterDesign, getQuote, type Job, type Quote, type Shape } from '../api';
 import { CounterDrawing } from './CounterDrawing';
 import { OptionsPanel } from './OptionsPanel';
 import { QuotePanel } from './QuotePanel';
+import { SaveBar } from './SaveBar';
 import { DEFAULTS } from './shapes';
 
 const SHAPES: Shape[] = ['Rectangle', 'L', 'U'];
 
-export function CounterEditor({ material }: { material: string }) {
-  const [design, setDesign] = useState<CounterDesign>({
+function startingDesign(job: Job): CounterDesign {
+  if (job.designJson) return JSON.parse(job.designJson) as CounterDesign;
+  return {
     ...DEFAULTS.L,
-    material,
+    material: job.material,
     edgeProfile: 'Eased',
     backsplashEdges: [],
     corners: [],
@@ -19,7 +21,11 @@ export function CounterEditor({ material }: { material: string }) {
     dropInSinks: 0,
     cooktops: 0,
     faucetHoles: 0,
-  });
+  };
+}
+
+export function CounterEditor({ job }: { job: Job }) {
+  const [design, setDesign] = useState(() => startingDesign(job));
   const { data, error } = useQuery({ queryKey: ['quote', design], queryFn: () => getQuote(design), retry: false });
 
   // The last valid result stays on screen while a new size is typed or is wrong.
@@ -60,7 +66,9 @@ export function CounterEditor({ material }: { material: string }) {
             </section>
             <OptionsPanel design={design} onChange={setDesign} />
           </div>
-          <QuotePanel quote={shown.quote} outdated={!!error} />
+          <QuotePanel quote={shown.quote} outdated={!!error}>
+            <SaveBar job={job} design={design} total={data?.total} />
+          </QuotePanel>
         </div>
       )}
     </>

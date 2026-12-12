@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import type { Quote } from '../api';
 
-const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+import { money } from '../money';
 
-export function QuotePanel({ quote, outdated }: { quote: Quote; outdated: boolean }) {
+export function QuotePanel({ quote, outdated, children }: { quote: Quote; outdated: boolean; children?: ReactNode }) {
   return (
     <aside className={outdated ? 'card quote outdated' : 'card quote'} aria-live="polite">
       <h2>Estimate</h2>
@@ -22,6 +23,7 @@ export function QuotePanel({ quote, outdated }: { quote: Quote; outdated: boolea
         </tbody>
       </table>
       {quote.warnings.map((warning) => <p key={warning} className="warning">{warning}</p>)}
+      {children}
     </aside>
   );
 }

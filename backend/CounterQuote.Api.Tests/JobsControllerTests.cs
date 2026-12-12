@@ -1,6 +1,7 @@
 using CounterQuote.Api.Controllers;
 using CounterQuote.Api.Data;
 using CounterQuote.Api.Models;
+using CounterQuote.Api.Pricing;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -47,5 +48,45 @@ public class JobsControllerTests : IDisposable
         Job job = readDb.Jobs.Single();
         Assert.Equal("Marble", job.Material);
         Assert.Equal(new DateTime(2026, 1, 2), job.CreatedDate);
+    }
+
+    private static CounterDesign Design => new()
+    {
+        Shape = CounterShape.Rectangle, Material = "Marble", LengthA = 96, DepthA = 25.5m
+    };
+
+    private int AddJob()
+    {
+        using AppDbContext db = CreateDb();
+        Job job = new() { CustomerName = "Rivera", Material = "Quartz" };
+        db.Jobs.Add(job);
+        db.SaveChanges();
+        return job.Id;
+    }
+
+    [Fact]
+    public async Task Saved_design_keeps_its_price_even_when_the_job_is_edited()
+    {
+        int id = AddJob();
+        using (AppDbContext db = CreateDb())
+            await new JobsController(db).SaveDesign(id, Design);
+        using (AppDbContext db = CreateDb())
+            await new JobsController(db).Update(id, new Job { CustomerName = "Rivera-Lee", Material = "Marble" });
+
+        using AppDbContext readDb = CreateDb();
+        Job job = readDb.Jobs.Single();
+        Assert.Contains("\"lengthA\":96", job.DesignJson);
+        Assert.Equal(2500m, job.QuotedTotal);
+    }
+
+    [Fact]
+    public async Task Invalid_design_is_not_saved()
+    {
+        int id = AddJob();
+        using (AppDbContext db = CreateDb())
+            await new JobsController(db).SaveDesign(id, Design with { LengthA = 0 });
+
+        using AppDbContext readDb = CreateDb();
+        Assert.Null(readDb.Jobs.Single().DesignJson);
     }
 }

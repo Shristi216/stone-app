@@ -14,7 +14,7 @@ export function JobPage() {
     <>
       <h1>{job.customerName}</h1>
       <p className="muted">{job.material}</p>
-      <CounterEditor key={job.id} material={job.material} />
+      <CounterEditor key={job.id} job={job} />
     </>
   );
 }
