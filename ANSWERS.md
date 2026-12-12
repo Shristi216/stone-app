@@ -8,7 +8,7 @@ A few sentences each is plenty.
 
 ## 1. What did you need to research, and how did you do it?
 
-I had not worked with countertops before, so I needed to learn what a shop charges for and how it measures a counter. I did this with AI-assisted web searches of US price guides. The points that shaped the app: stone is priced per square foot, edges per linear foot, cutouts per piece, shops often have a minimum of about 25 to 30 sq ft, and the inside corner of an L must be counted only once. I did not talk to a real shop.
+I had not worked with countertops before, so I needed to learn what a shop charges for and how it measures a counter. I did this with AI-assisted web searches of US price guides. The points that shaped the app: stone is priced per square foot, edges per linear foot, cutouts per piece, shops often have a minimum of about 25 to 30 sq ft, and the inside corner of an L must be counted only once. I turned these into rules in the app: the pricing lines, the minimum charge and how the area of L and U shapes is measured. I did not talk to a real shop.
 
 - https://dgfloors.com/countertop-fabrication-cost/
 - https://buildersontario.com/how-to-measure-kitchen-countertops/
@@ -23,7 +23,9 @@ The rates are sample values picked from the ranges I found, and all sit in one f
 
 ## 3. How did you use AI? Where did it help, and how did you lead it?
 
-I used Claude as a pair programmer, and it wrote most of the code and the research summaries. I led it in phases: it had to explain a plan first, I approved it, and each phase became one commit that I made myself after running it on my machine. I was new to .NET, so I asked for short explanations of each part. We cut scope early (no angles or freehand) to do the basic shapes properly. Screenshot checks caught layout mistakes in its first attempt, such as a corner handle hiding the shape of the corner.
+I used Claude as a pair programmer for both research and implementation. It wrote most of the code and summarised the research, and it proposed the design choices; I decided what to approve and what to leave out.
+
+We worked in phases: Claude explained a plan first, I approved it, then it built that phase. I ran the app on my machine and made each commit myself. Since I was new to .NET, I asked for short explanations of the code and errors. We cut scope early (no angles or freehand) to do the basic shapes properly. Claude's screenshot checks caught layout mistakes in its first attempt, such as a corner handle hiding the shape of the corner.
 
 ## 4. What would you ask an industry expert to check or improve this?
 
