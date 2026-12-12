@@ -29,7 +29,17 @@ export const updateJob = (job: Job) => request<Job>(`/api/jobs/${job.id}`, 'PUT'
 export type Shape = 'Rectangle' | 'L' | 'U';
 export type Dimension = 'lengthA' | 'lengthB' | 'lengthC' | 'depthA' | 'depthB' | 'depthC';
 
-export type CounterDesign = Record<Dimension, number> & { shape: Shape; material: string };
+export type CornerStyle = 'Rounded' | 'Clipped';
+export type Cutout = 'undermountSinks' | 'dropInSinks' | 'cooktops' | 'faucetHoles';
+
+export type CounterDesign = Record<Dimension | Cutout, number> & {
+  shape: Shape;
+  material: string;
+  edgeProfile: string;
+  finishedEdges: number[];
+  backsplashEdges: number[];
+  corners: { index: number; style: CornerStyle }[];
+};
 
 export interface Point { x: number; y: number }
 export interface QuoteLine { label: string; quantity: number; unit: string; rate: number; amount: number }
