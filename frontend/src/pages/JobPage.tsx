@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import { getJob } from '../api';
+import { CounterEditor } from '../editor/CounterEditor';
 
 export function JobPage() {
   const id = Number(useParams().id);
@@ -13,9 +14,7 @@ export function JobPage() {
     <>
       <h1>{job.customerName}</h1>
       <p className="muted">{job.material}</p>
-      <section className="card">
-        <p className="muted">Your drawing and price go here.</p>
-      </section>
+      <CounterEditor key={job.id} material={job.material} />
     </>
   );
 }

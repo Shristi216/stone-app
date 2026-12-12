@@ -25,3 +25,14 @@ export const getJobs = () => request<Job[]>('/api/jobs');
 export const getJob = (id: number) => request<Job>(`/api/jobs/${id}`);
 export const createJob = (job: NewJob) => request<Job>('/api/jobs', 'POST', job);
 export const updateJob = (job: Job) => request<Job>(`/api/jobs/${job.id}`, 'PUT', job);
+
+export type Shape = 'Rectangle' | 'L' | 'U';
+export type Dimension = 'lengthA' | 'lengthB' | 'lengthC' | 'depthA' | 'depthB' | 'depthC';
+
+export type CounterDesign = Record<Dimension, number> & { shape: Shape; material: string };
+
+export interface Point { x: number; y: number }
+export interface QuoteLine { label: string; quantity: number; unit: string; rate: number; amount: number }
+export interface Quote { lines: QuoteLine[]; total: number; areaSqFt: number; outline: Point[]; warnings: string[] }
+
+export const getQuote = (design: CounterDesign) => request<Quote>('/api/quote', 'POST', design);
